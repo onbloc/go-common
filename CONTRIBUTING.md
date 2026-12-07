@@ -7,12 +7,12 @@ Thank you for contributing to `go-common`. This repository contains independentl
 - Git
 - Go versions declared by the affected modules
 - `make`
-- `golangci-lint` v2.8.0 for local linting
+- `golangci-lint` v2.15.0 for local linting
 
 Install the pinned linter:
 
 ```bash
-go install github.com/golangci/golangci-lint/v2/cmd/golangci-lint@v2.8.0
+go install github.com/golangci/golangci-lint/v2/cmd/golangci-lint@v2.15.0
 ```
 
 ## Repository layout

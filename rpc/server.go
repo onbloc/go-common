@@ -194,7 +194,7 @@ func (s *Server) shutdown(serveErr <-chan error) error {
 
 	select {
 	case <-stopped:
-		<-serveErr
+		<-serveErr //nolint:errcheck // Serve's result is irrelevant after a clean GracefulStop
 
 		return nil
 	case <-timer.C:
