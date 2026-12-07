@@ -4,13 +4,37 @@
 
 ## Installation
 
-Requires Go 1.24 or later. Once the repository is public and `kafka/v0.1.0` is published, install the module with:
+Requires Go 1.26 or later. Install the latest release with:
+
+```bash
+go get github.com/onbloc/go-common/kafka@latest
+```
+
+`kafka/v0.1.0` requires Go 1.24 or later and uses Sarama's former default Kafka protocol version 2.1.0 (see [Kafka broker compatibility](#kafka-broker-compatibility)). On an older toolchain, pin it:
 
 ```bash
 go get github.com/onbloc/go-common/kafka@v0.1.0
 ```
 
 Public downloads do not require GitHub authentication or `GOPRIVATE`.
+
+## Kafka broker compatibility
+
+The producer and consumer use Sarama's default Kafka protocol version, which this release raises from 2.1.0 to 2.8.0. The module does not set a version of its own, so clients now speak the 2.8.0 protocol. Brokers older than Kafka 2.8 may not support it; if you run such brokers, pin the version or upgrade the brokers before adopting this release.
+
+`NewPublisher` and `NewSubscriber` build the Sarama configuration internally and cannot change it. To pin an older protocol version, build the configuration yourself, set `Version`, and pass it to `NewProducer` / `NewConsumer`:
+
+```go
+producerConfig, err := kafka.NewProducerConfigBy(conf)
+if err != nil {
+    return err
+}
+producerConfig.ProducerConfig.Version = sarama.V2_1_0_0
+
+producer, err := kafka.NewProducer(producerConfig)
+```
+
+`NewConsumerConfigBy` and `NewConsumer` work the same way through `ConsumerConfig.ConsumerConfig.Version`. Compatibility with older brokers has not been tested.
 
 ## Usage
 
