@@ -4,10 +4,16 @@
 
 ## Installation
 
-Requires Go 1.24 or later. Once `rpc/v0.1.0` is published, install the module with:
+Requires Go 1.26 or later. Install the latest release with:
 
 ```bash
-go get github.com/onbloc/go-common/rpc@v0.1.0
+go get github.com/onbloc/go-common/rpc@latest
+```
+
+Releases up to `rpc/v0.1.1` require Go 1.24 or later. On an older toolchain, pin one of them:
+
+```bash
+go get github.com/onbloc/go-common/rpc@v0.1.1
 ```
 
 ## Server
